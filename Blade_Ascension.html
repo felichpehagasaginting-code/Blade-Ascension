@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blade Ascension (Web Version)</title>
+    <link rel="stylesheet" href="/css/hud.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container"></div>
+    
+    <div id="ui-layer">
+        <!-- STAT PLATE (Bottom Left) -->
+        <div class="stat-plate">
+            <!-- Level Badge -->
+            <div class="level-badge">
+                <span class="label">LVL</span>
+                <span id="level-value" class="value">1</span>
+            </div>
+            
+            <!-- Bars Container -->
+            <div class="bars-container">
+                <!-- Health Bar -->
+                <div class="bar-wrapper">
+                    <div id="health-bar" class="bar-fill health-bar"></div>
+                    <div class="bar-text-container">
+                        <span id="health-value" class="bar-text">155 / 155</span>
+                    </div>
+                </div>
+                <!-- Stamina Bar -->
+                <div class="bar-wrapper">
+                    <div id="stamina-bar" class="bar-fill stamina-bar"></div>
+                    <div class="bar-text-container">
+                        <span id="stamina-value" class="bar-text">100 / 100</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VEL PLATE (Top Right) -->
+        <div class="vel-plate">
+            <div class="vel-content">
+                <span class="vel-icon">V</span>
+                <span id="vel-value" class="vel-value">0</span>
+            </div>
+        </div>
+
+        <!-- HOTBAR (Bottom Center) -->
+        <div class="hotbar">
+            <div class="hotkey-slot"><span class="slot-number">1</span></div>
+            <div class="hotkey-slot"><span class="slot-number">2</span></div>
+            <div class="hotkey-slot"><span class="slot-number">3</span></div>
+            <div class="hotkey-slot"><span class="slot-number">4</span></div>
+            <div class="hotkey-slot"><span class="slot-number">5</span></div>
+        </div>
+
+        <!-- XP WRAPPER (Full Bottom Width) -->
+        <div class="xp-wrapper">
+            <div id="xp-bar" class="xp-bar-fill"></div>
+        </div>
+    </div>
+
+    <!-- Main Game Script -->
+    <script type="module" src="/js/main.js"></script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>

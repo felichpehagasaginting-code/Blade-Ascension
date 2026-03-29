@@ -1,0 +1,65 @@
+{
+    "armors": [
+        {
+            "id": "novice_chainmail",
+            "name": "Novice Chainmail",
+            "category": "Armor",
+            "type": "Chest",
+            "level": 1,
+            "rarity": "Common",
+            "color": "#AEAEAE",
+            "statBonus": {
+                "health": 55,
+                "stamina": 10
+            },
+            "upgradeLevel": 0,
+            "floor": 1
+        },
+        {
+            "id": "virhst_coat",
+            "name": "Virhst Ranger Coat",
+            "category": "Armor",
+            "type": "Chest",
+            "level": 3,
+            "rarity": "Uncommon",
+            "color": "#2BAA44",
+            "statBonus": {
+                "health": 120,
+                "stamina": 25
+            },
+            "upgradeLevel": 0,
+            "floor": 1
+        },
+        {
+            "id": "kobold_plate",
+            "name": "Kobold Iron Plate",
+            "category": "Armor",
+            "type": "Chest",
+            "level": 6,
+            "rarity": "Rare",
+            "color": "#117CAE",
+            "statBonus": {
+                "health": 240,
+                "stamina": 40
+            },
+            "upgradeLevel": 0,
+            "floor": 1
+        },
+        {
+            "id": "rahjin_mantle",
+            "name": "Rahjin's Thief Mantle",
+            "category": "Armor",
+            "type": "Chest",
+            "level": 8,
+            "rarity": "Legendary",
+            "color": "#FFA500",
+            "statBonus": {
+                "health": 500,
+                "stamina": 100,
+                "staminaRegen": 2
+            },
+            "upgradeLevel": 0,
+            "floor": 1
+        }
+    ]
+}

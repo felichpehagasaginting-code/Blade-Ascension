@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- VIEWPORT & SAFE AREA (iPhone 15+ / Poco F3 Support) -->
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Blade Ascension | Web ARPG</title>
+    <link rel="stylesheet" href="/css/hud.css">
+    <link rel="stylesheet" href="/css/menu.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="game-container"></div>
+
+    <!-- MAIN MENU -->
+    <div id="main-menu" class="main-menu-overlay">
+        <div class="menu-title-box">
+            <h1>BLADE ASCENSION</h1>
+            <p style="margin: 10px 0 0 0; letter-spacing: 8px; font-weight: 700; font-size: 16px; color: #E67E22; text-shadow: 0 0 10px #F1C40F;">THE WEB ARPG EXPERIENCE</p>
+        </div>
+        <div class="menu-buttons">
+            <button id="play-btn" class="menu-btn">PLAY</button>
+            <button id="extras-btn" class="menu-btn">EXTRAS</button>
+        </div>
+    </div>
+
+    <!-- IN-GAME TAB MENU -->
+    <div id="game-menu" class="game-menu-overlay">
+        <div class="menu-tabs">
+            <div class="tab active" data-tab="inventory">Inventory</div>
+            <div class="tab" data-tab="skills">Skills</div>
+            <div class="tab" data-tab="travel">Travel</div>
+            <div class="tab" data-tab="players">Players</div>
+            <div class="tab" data-tab="store">Store</div>
+            <div class="tab" data-tab="stats">Stats</div>
+        </div>
+        <div class="menu-content" id="menu-content-area">
+            <div class="inventory-grid">
+                <!-- Data rendered via MenuSystem.js -->
+            </div>
+        </div>
+    </div>
+
+    <div id="ui-layer" style="display: none;">
+        <!-- COMMON ELEMENTS -->
+        <div id="target-hud" class="target-hud" style="display: none;">
+            <div class="target-header">
+                <span id="target-rank" class="target-rank-icon">💀</span>
+                <div class="target-info">
+                    <span id="target-name" class="target-name">Enemy Name</span>
+                    <span id="target-level" class="target-level">[Lv. 1]</span>
+                </div>
+            </div>
+            <div class="target-bar-wrapper">
+                <div id="target-hp-bar" class="target-hp-fill"></div>
+                <div class="target-hp-text-container">
+                    <span id="target-hp-value" class="target-hp-text">100 / 100</span>
+                </div>
+            </div>
+            <div class="target-status-bar">
+                <!-- Debuffs -->
+            </div>
+        </div>
+
+        <!-- TOP RIGHT HUD CONTAINER -->
+        <div class="top-right-group">
+            <!-- VEL PLATE (Top Right) -->
+            <div class="vel-plate">
+                <div class="vel-content">
+                    <span class="vel-icon">V</span>
+                    <span id="vel-value" class="vel-value">0</span>
+                </div>
+            </div>
+
+            <!-- MINIMAP (Desktop Only) -->
+            <div class="minimap-container desktop-only">
+                <div class="minimap-circle">
+                    <div class="minimap-player-marker"></div>
+                </div>
+                <div class="minimap-label">VIRHST WOODLANDS</div>
+            </div>
+
+            <!-- SIDE MENU BUTTONS (Desktop Only) -->
+            <div class="side-menu-buttons desktop-only">
+                <button class="side-menu-btn" onclick="window.dispatchEvent(new CustomEvent('toggle_menu', {detail:'inventory'}))">🎒<span class="tooltip">Inventory (I)</span></button>
+                <button class="side-menu-btn" onclick="window.dispatchEvent(new CustomEvent('toggle_menu', {detail:'skills'}))">✨<span class="tooltip">Skills (K)</span></button>
+                <button class="side-menu-btn" onclick="window.dispatchEvent(new CustomEvent('toggle_menu', {detail:'travel'}))">🗺️<span class="tooltip">Map (M)</span></button>
+                <button class="side-menu-btn" onclick="window.dispatchEvent(new CustomEvent('toggle_menu', {detail:'players'}))">👥<span class="tooltip">Party (P)</span></button>
+                <button class="side-menu-btn" onclick="window.dispatchEvent(new CustomEvent('toggle_menu', {detail:'stats'}))">⚙️<span class="tooltip">Settings (O)</span></button>
+            </div>
+        </div>
+
+        <!-- PLAYER LIST (Right Center) -->
+        <div class="player-list desktop-only">
+            <div class="list-header">
+                <span>PLAYER LIST</span>
+                <span id="player-count">1 / 1</span>
+            </div>
+            <div id="player-rows" class="list-content">
+                <div class="player-row local-player">
+                    <span class="p-rank">#1</span>
+                    <span class="p-name">YOU (CREATOR)</span>
+                    <span id="list-level-val" class="p-level">LVL. 500</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- DESKTOP HUD (Top Left) -->
+        <div id="desktop-hud" class="desktop-only">
+            <div class="stat-plate desktop-plate">
+                <div class="level-badge">
+                    <span class="label">LVL</span>
+                    <span id="level-value" class="value">1</span>
+                </div>
+                <div class="bars-container">
+                    <div id="weapon-name-desktop" class="weapon-name-text">Steel Longsword</div>
+                    <div class="bar-wrapper">
+                        <div id="health-bar-desktop" class="bar-fill health-bar"></div>
+                        <div class="bar-text-container">
+                            <span id="health-value-desktop" class="bar-text">155 / 155</span>
+                        </div>
+                    </div>
+                    <div class="bar-wrapper">
+                        <div id="stamina-bar-desktop" class="bar-fill stamina-bar"></div>
+                        <div class="bar-text-container">
+                            <span id="stamina-value-desktop" class="bar-text">100 / 100</span>
+                        </div>
+                    </div>
+                    <div class="player-buffs">
+                        <div class="buff-icon">🛡️</div>
+                        <div class="buff-icon">⚡</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHAT HUD -->
+            <div class="chat-hud">
+                <div class="chat-messages">
+                    <div class="chat-msg"><span class="chat-system">[System]:</span> Welcome to Blade Ascension!</div>
+                    <div class="chat-msg"><span class="chat-system">[System]:</span> Shift-Lock mode ready.</div>
+                </div>
+                <div class="chat-input-box">
+                    <span class="chat-icon">💬</span>
+                    <input type="text" placeholder="Click here or press '/' to chat..." disabled>
+                </div>
+            </div>
+
+            <div class="hotbar desktop-hotbar">
+                <div class="hotkey-slot active"><div class="slot-content"><span class="slot-number">1</span></div></div>
+                <div class="hotkey-slot"><div class="slot-content"><span class="slot-number">2</span></div></div>
+                <div class="hotkey-slot"><div class="slot-content"><span class="slot-number">3</span></div></div>
+                <div class="hotkey-slot"><div class="slot-content"><span class="slot-number">4</span></div></div>
+                <div class="hotkey-slot"><div class="slot-content"><span class="slot-number">5</span></div></div>
+            </div>
+        </div>
+
+        <!-- MOBILE HUD (Bottom Focused) -->
+        <div id="mobile-hud" class="mobile-only" style="display: none;">
+            <div class="stat-plate mobile-plate">
+                <div class="level-badge">
+                    <span class="label">LVL</span>
+                    <span id="level-value-mobile" class="value">1</span>
+                </div>
+                <div class="bars-container">
+                    <div class="bar-wrapper">
+                        <div id="health-bar-mobile" class="bar-fill health-bar"></div>
+                        <div class="bar-text-container">
+                            <span id="health-value-mobile" class="bar-text">155 / 155</span>
+                        </div>
+                    </div>
+                    <div class="bar-wrapper">
+                        <div id="stamina-bar-mobile" class="bar-fill stamina-bar"></div>
+                    </div>
+                    <div class="bar-wrapper xp-mini-wrapper">
+                        <div id="xp-bar-mobile" class="bar-fill xp-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="mobile-ui" class="mobile-ui-container">
+                <div id="joystick-base" class="joystick-ring">
+                    <div id="joystick-knob" class="joystick-center"></div>
+                </div>
+                <div class="action-grid-mobile">
+                    <div id="btn-attack" class="mobile-btn btn-primary">⚔️</div>
+                    <div id="btn-roll" class="mobile-btn btn-secondary">💨</div>
+                    <div id="btn-sprint" class="mobile-btn btn-secondary">🏃</div>
+                    <div id="btn-menu" class="mobile-btn btn-tertiary">☰</div>
+                </div>
+                <div class="skill-grid-mobile">
+                    <div id="btn-skill-1" class="mobile-skill-btn">1</div>
+                    <div id="btn-skill-2" class="mobile-skill-btn">2</div>
+                    <div id="btn-skill-3" class="mobile-skill-btn">3</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SHARED XP BAR (Bottom Desktop) -->
+        <div class="xp-mini-wrapper desktop-only" style="position:fixed; bottom:0; left:0; width:100%; height:6px; transform:none; border:none; background:rgba(0,0,0,0.5);">
+             <div id="xp-bar-desktop" class="bar-fill xp-bar"></div>
+        </div>
+    </div>
+
+    <!-- ITEM INSPECT MODAL -->
+    <div id="item-modal-overlay" class="modal-overlay" style="display:none;">
+        <div class="item-modal-container">
+            <div class="modal-left-pane">
+                <div id="modal-icon" class="icon-display-box"></div>
+                <div id="modal-title" class="item-title">Weapon Name</div>
+                <div id="modal-category" class="item-subtitle-category">Category</div>
+                <div id="modal-req" class="item-subtitle-req">[Lv. 1] Rarity</div>
+                <div class="stats-grid">
+                    <span class="stat-label-primary">Damage</span>
+                    <span id="modal-dmg" class="stat-value">0</span>
+                    <span class="stat-label-primary">Kritikal</span>
+                    <span id="modal-crit" class="stat-value">0%</span>
+                    <span class="stat-label-secondary">Pasif Atribut</span>
+                    <span id="modal-attr" class="stat-value" style="color:#FFA500; font-size:12px;">None</span>
+                </div>
+            </div>
+            <div class="modal-right-pane">
+                <button id="modal-equip-btn" class="action-btn">EQUIP RIGHT</button>
+                <button id="modal-equip-left-btn" class="action-btn" style="background-color:#3498DB;">EQUIP LEFT</button>
+                <button id="modal-close-btn" class="action-btn" style="background-color:#555; border-color:#333; color:white;">CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEATH SCREEN -->
+    <div id="death-screen" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(20, 0, 0, 0.85); z-index:9999; justify-content:center; align-items:center; flex-direction:column; color:white; font-family:'Outfit', sans-serif; pointer-events: none;">
+        <h1 style="font-size: 100px; color: #ff3333; margin:0; text-shadow: 2px 2px 10px black, 0 0 20px darkred;">YOU DIED</h1>
+        <p style="font-size: 24px; color: #aaa;">Shattered into pieces...</p>
+    </div>
+
+    <!-- TELEPORT LOADING SCREEN -->
+    <div id="teleport-screen" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:black; z-index:9998; justify-content:center; align-items:center; flex-direction:column; color:white; font-family:'Outfit', sans-serif;">
+        <h1 id="teleport-text" style="font-size: 60px; margin:0; letter-spacing: 5px; text-shadow: 0 0 20px #00E5FF;">TELEPORTING</h1>
+        <div style="width: 200px; height: 4px; background: #333; margin-top: 20px; overflow: hidden;">
+            <div style="width: 100%; height: 100%; background: #00E5FF; animation: loading 1s infinite alternate;"></div>
+        </div>
+        <style>@keyframes loading { from { transform: translateX(-100%); } to { transform: translateX(100%); } }</style>
+    </div>
+
+    <!-- SHIFT LOCK CURSOR -->
+    <div id="shift-lock-cursor" style="display:none; position:fixed; top:50%; left:50%; width:8px; height:8px; background:white; border-radius:50%; border:2px solid rgba(0,0,0,0.5); transform:translate(-50%, -50%); z-index:9999; pointer-events:none; box-shadow:0 0 5px rgba(255,255,255,0.8);"></div>
+    <style>
+        /* --- SHIFT LOCK VISUALS --- */
+        body.shift-locked { cursor: none; }
+        #shift-lock-cursor.active { display: block !important; }
+        .desktop-plate.shift-locked { border-left-color: #00E5FF; }
+    </style>
+
+    <!-- Main Game Script -->
+    <script>
+        // GLOBAL ERROR HANDLER
+        window.addEventListener('error', function (e) {
+            const errDiv = document.createElement('div');
+            errDiv.style.cssText = 'position:fixed;top:0;left:0;z-index:99999;background:red;color:white;padding:10px;font-family:monospace;width:100%;';
+            errDiv.innerHTML = 'ERROR: ' + e.message + '<br>' + e.filename + ':' + e.lineno;
+            document.body.appendChild(errDiv);
+        });
+    </script>
+    <script type="module" src="/js/main.js"></script>
+</body>
+</html>
